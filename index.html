@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vote · MGI All Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020807;--s1:#06130f;--s2:#0a1f19;--line:rgba(46,230,182,.22);--tl:#2ee6b6;--tl2:#14b88f;--gold:#e8c978;--gold2:#c9a24d;--tx:#f3f7f5;--mu:#8fa8a0;--bad:#f0768b;--ok:#6fd6a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 15px/1.55 Prompt,system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 10% -10%,rgba(46,230,182,.14),transparent 60%),radial-gradient(800px 500px at 100% 0,rgba(232,201,120,.08),transparent 60%),var(--bg);background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:rgba(2,8,7,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1.25rem/1 Prompt;letter-spacing:.04em;color:var(--tl)}.brand b{color:var(--tx);font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mu{color:var(--mu)}.sm{font-size:.86em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:.18em .8em;border:1px solid var(--line);border-radius:99px;font-size:.82em;color:var(--tl);white-space:nowrap}
+.chip.g{color:var(--gold);border-color:rgba(232,201,120,.5)}.chip.bad{color:var(--bad);border-color:rgba(240,118,139,.5)}.chip.ok{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.5em 1.1em;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:500;transition:.15s}
+.btn:hover{background:rgba(46,230,182,.1)}
+.btn.sm2{padding:.3em .8em;font-size:.85em;border-radius:9px}
+.gold{background:linear-gradient(180deg,#f0d88f,var(--gold2));color:#1c1405;border-color:transparent;font-weight:600;box-shadow:0 8px 26px -10px rgba(232,201,120,.7)}
+.gold:hover{filter:brightness(1.06);background:linear-gradient(180deg,#f0d88f,var(--gold2))}
+.gold:disabled,.vb:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+.tab{padding:.4em 1.1em;border-radius:99px;border:1px solid var(--line);color:var(--mu);font-size:.9em}
+.tab.on{background:rgba(46,230,182,.14);color:var(--tl);border-color:var(--tl)}
+h1{font:700 clamp(1.6rem,4vw,2.4rem)/1.1 Prompt}h1 span{color:var(--tl)}
+.lb{margin:22px 0;padding:24px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(232,201,120,.07),rgba(0,0,0,0))}
+.lb h2{font:600 1.5rem/1.2 Prompt;margin-bottom:18px}.lb h2 span{color:var(--tl)}
+.pod{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:end}
+.pc1{border-radius:20px;border:1px solid var(--line);background:#030d0a;padding:14px}
+.pc1.w{border-color:rgba(232,201,120,.6);background:linear-gradient(180deg,rgba(232,201,120,.1),#030d0a)}
+.pc1 .im{aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--s2)}
+.pc1 .im img,.ph img,.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc1 .meta{display:flex;gap:10px;align-items:center;margin-top:12px}
+.pc1 small{color:var(--mu);display:block}.pc1 b{display:block;font-size:1.02rem;line-height:1.2}
+.pc1 .pp{font:700 2.1rem/1.1 Prompt;margin-top:10px}.pc1.w .pp{color:var(--gold);font-size:2.7rem}
+.med{width:54px;height:54px;flex:none}
+.tool{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+input[type=text],input[type=search],input[type=number],input[type=email],input[type=password],select{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:.65em 1em;width:100%;outline:0}
+input:focus,select:focus{border-color:var(--tl);box-shadow:0 0 0 3px rgba(46,230,182,.14)}
+select option{background:var(--s1)}
+.tool .q{flex:1 1 280px;max-width:520px}.tool select{flex:0 0 190px;width:190px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.cd{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,var(--s1),rgba(6,45,36,.9));cursor:pointer;transition:.18s;display:flex;flex-direction:column;box-shadow:0 20px 40px -26px #000}
+.cd:hover{transform:translateY(-3px);border-color:var(--tl);box-shadow:0 18px 44px -20px rgba(46,230,182,.35)}
+.cd.out{opacity:.5}
+.ph{position:relative;aspect-ratio:3/4;background:var(--s2);overflow:hidden}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--s1))}
+.nop{display:grid;place-items:center;height:100%;color:#2c5a4e}.nop .ic{width:34%;height:34%}
+.rk{position:absolute;top:10px;right:10px;z-index:2;padding:.1em .7em;border-radius:10px;background:rgba(2,8,7,.7);border:1px solid var(--tl);color:var(--tl);font-weight:600;font-size:.85em}
+.in{padding:0 14px 14px;margin-top:-34px;position:relative;z-index:2;display:flex;flex-direction:column;gap:2px}
+.in small{font-size:.74em;letter-spacing:.08em;color:var(--mu)}
+.in h4{font:600 1rem/1.25 Prompt;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:.85em;min-height:20px}
+.fl{width:22px;height:16px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.pc b{display:block;color:var(--tl);font:600 1.3rem/1.1 Prompt}.pc span{font-size:.76em;color:var(--mu)}
+.vb{padding:.55em 1.5em;border-radius:99px;font-weight:700;letter-spacing:.04em;color:#03231a;background:linear-gradient(180deg,#3df0c0,var(--tl2));box-shadow:0 0 22px -4px rgba(46,230,182,.7)}
+.vb:hover{filter:brightness(1.1)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--s1);padding:18px}
+.empty{padding:38px;text-align:center;color:var(--mu);grid-column:1/-1}
+/* detail */
+.back{display:inline-flex;gap:10px;align-items:center;padding:.5em 1.1em .5em .6em;border:1px solid var(--line);border-radius:99px;margin-bottom:16px}
+.back i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font-style:normal}
+.back small{display:block;color:var(--mu);line-height:1.1}.back b{color:var(--tl);line-height:1.1}
+.dt{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:26px;padding:24px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(6,45,36,.9),var(--s1))}
+.dph{border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--s2);border:1px solid var(--line)}
+.dinfo{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:radial-gradient(500px 260px at 30% 20%,rgba(46,230,182,.1),transparent)}
+.code{color:var(--tl);letter-spacing:.2em;font-weight:700}
+.dinfo h1{color:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.stats b{display:block;font:600 1.4rem/1.1 Prompt;color:var(--gold)}.stats span{font-size:.78em;color:var(--mu)}
+.camp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--gold2);border-radius:16px;box-shadow:0 0 28px -12px var(--gold)}
+.camp b{color:var(--gold);text-transform:uppercase;letter-spacing:.03em}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.pn a{border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.pn a.r{justify-content:flex-end;text-align:right}.pn small{display:block;color:var(--mu)}.pn b{font-size:1.05rem}
+/* modal */
+.mb{position:fixed;inset:0;z-index:60;background:rgba(0,4,3,.82);backdrop-filter:blur(8px);display:grid;place-items:center;padding:14px;overflow:auto}
+.md{width:min(960px,100%);max-height:calc(100vh - 28px);overflow:auto;border:1px solid var(--tl);border-radius:26px;padding:22px;background:linear-gradient(180deg,#07211a,#040f0c);box-shadow:0 30px 80px -20px #000}
+.md.nr{width:min(520px,100%)}
+.stp{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.stp .s{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.stp .s i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-style:normal;font-size:.9rem;letter-spacing:0}
+.stp .s.on,.stp .s.dn{color:var(--tl)}.stp .s.on i,.stp .s.dn i{background:var(--tl);color:#03231a;border-color:var(--tl)}
+.stp hr{flex:1;border:0;border-top:1px solid var(--line);min-width:12px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--tl);color:var(--tl);display:grid;place-items:center;flex:none}
+.mh{display:grid;grid-template-columns:150px 1fr;gap:18px;margin-bottom:14px}
+.mh .im{aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--tl);background:var(--s2)}
+.mh .im img{width:100%;height:100%;object-fit:cover}
+.mh .e{color:var(--tl);font-weight:600;letter-spacing:.04em}.mh h2{font:700 clamp(1.5rem,4vw,2.4rem)/1.1 Prompt}
+.bv{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:rgba(46,230,182,.05);margin-bottom:14px;font-size:.9em}.bv b{white-space:nowrap}
+.pks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.pk,.cu{position:relative;border:1px solid rgba(232,201,120,.35);border-radius:14px;padding:12px 6px;text-align:center;background:rgba(0,0,0,.25);transition:.15s}
+.pk:hover:not(:disabled){border-color:var(--gold)}.pk:disabled{opacity:.35;cursor:not-allowed}
+.pk b{display:block;font:600 1.4rem/1.1 Prompt}.pk span{display:block;font-size:.82em;color:var(--mu);border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:5px}.pk em{font-style:normal;font-weight:600;color:var(--gold);font-size:1.15rem}
+.pk.on,.cu.on{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(46,230,182,.16),rgba(0,0,0,.2))}
+.pk.on::before,.cu.on::before{content:"✓";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1c1405;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.cu{grid-column:1;text-align:left;padding:12px 14px}.cu small{display:block;color:var(--mu)}.cu input{margin-top:4px;padding:.45em .7em}
+.nd{text-align:center;color:var(--mu);margin:12px 0}.nd b{color:var(--gold)}
+.go{display:flex;width:min(560px,100%);margin:6px auto 0;padding:.9em 1.2em;font-size:1.05rem;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.mt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;background:rgba(0,0,0,.2)}
+.mt:has(input:checked){border-color:var(--gold);background:linear-gradient(180deg,rgba(46,230,182,.12),transparent)}
+.mt input{accent-color:var(--gold);width:18px;height:18px}
+pre.det{white-space:pre-wrap;font:inherit;border:1px dashed var(--gold2);border-radius:12px;padding:12px;margin:10px 0;background:rgba(255,255,255,.03)}
+.sum{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(0,0,0,.2)}
+.sum h3{font:600 1.15rem/1.2 Prompt;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.sum h3 small{color:var(--tl);font-size:.62em;letter-spacing:.14em}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:var(--mu)}.kv b{color:var(--tx);font-weight:500;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.tot b{font:700 2rem/1 Prompt;color:var(--tl)}
+.tc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;display:flex;gap:10px;align-items:flex-start;font-size:.9em}.tc input{accent-color:var(--tl);width:18px;height:18px;margin-top:3px;flex:none}
+.warn{font-size:.84em;color:var(--mu);text-align:center;margin-top:12px}
+.lab{display:block;font-size:.82em;color:var(--mu);margin:12px 0 4px}
+.res{text-align:center;padding:14px 4px}.res .big{width:78px;height:78px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;border:2px solid var(--tl);color:var(--tl)}.res .big .ic{width:42%;height:42%}
+.res.no .big{border-color:var(--bad);color:var(--bad)}
+.res h3{font:700 1.5rem/1.2 Prompt;margin-bottom:6px}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--tl);animation:sp 1s linear infinite;margin:0 auto 14px}@keyframes sp{to{transform:rotate(360deg)}}
+.tabs2{display:flex;gap:8px;margin-bottom:14px}.tabs2 .tab{flex:1;text-align:center}
+#t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+#t div{background:#0b2a22;border:1px solid var(--tl);padding:.6em 1.2em;border-radius:99px;box-shadow:0 10px 30px #000}
+.boot{padding:80px 10px;text-align:center;color:var(--mu)}
+footer{padding:26px 22px;text-align:center;color:var(--mu);font-size:.82em;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:760px){.dt{grid-template-columns:1fr;padding:14px}.two{grid-template-columns:1fr}.pod{grid-template-columns:1fr 1.15fr 1fr;gap:8px}.pc1{padding:8px;border-radius:14px}.pc1 .pp{font-size:1.2rem}.pc1.w .pp{font-size:1.6rem}.med{width:34px;height:34px}.pc1 b{font-size:.8rem}.stp .s span{display:none}.mh{grid-template-columns:96px 1fr}.pks{grid-template-columns:repeat(2,1fr)}.cu{grid-column:1/-1}.wrap{padding:14px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.in{padding:0 10px 12px}.vb{padding:.5em 1em}.pn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">MGI <b>ALL STARS</b></a><div id="acct" class="row"></div></header>
+<div class="wrap" id="app"><div class="boot">กำลังโหลดข้อมูลจากฐานข้อมูล…</div></div>
+<div id="m"></div><div id="t"></div>
+<footer>© MGI All Stars · ระบบโหวตแฟนคลับ</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+/* ===== เชื่อมต่อฐานข้อมูลเดียวกับ index.html (อ่านค่าจาก config.js) ===== */
+const CFG=window.MGI_CONFIG||{};
+const SURL=String(CFG.url||'').trim().replace(/\/+$/,'').replace(/\/rest\/v1$/,''),SKEY=String(CFG.key||'').trim();
+const VKEY='mg_voter_token',PKEY='mg_vote_intent',MAXV=1e12;
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const nf=n=>(+n||0).toLocaleString('th-TH');
+const baht=n=>'฿'+(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}return ''};
+let sb,tk=ls(VKEY),VS='',SIG='',LOADED=false,V=null,RUN={};
+let S={cons:[],rounds:[],fan:{open:false,paid:true,price:10,votes:{},vr:{},showCount:true},meth:[],voters:[],pays:[],imgs:{},cur:1};
+let IMG={},IMGV={},ST={rid:null,q:'',sort:'rank'};
+const api=async(fn,a)=>{const{data,error}=await sb.rpc(fn,a);if(error)throw error;return data};
+const errText=e=>{const m=String(e&&e.message||e);if(/fetch|network|load failed/i.test(m))return 'เชื่อมต่อฐานข้อมูลไม่ได้ ลองใหม่อีกครั้ง';if(e&&e.code==='PGRST202')return 'ไม่พบฟังก์ชันในฐานข้อมูล — ตรวจสอบว่ารัน supabase.sql แล้ว';return m};
+const toast=t=>{const d=document.createElement('div');d.textContent=t;$('#t').append(d);setTimeout(()=>d.remove(),3000)};
+
+/* ===== Icons ===== */
+const IC=(p)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const X=IC('<path d="M6 6l12 12M18 6L6 18"/>'),CK=IC('<path d="M5 12l5 5 9-10"/>'),USR=IC('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+  DBL=IC('<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>'),DBLL=IC('<path d="M18 6l-6 6 6 6M11 6l-6 6 6 6"/>'),TK=IC('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/>'),
+  OUT=IC('<path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/>'),LK=IC('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>');
+
+/* ===== ธงชาติ: แปลงชื่อประเทศ (อังกฤษ/ไทย) → รหัส ISO จากข้อมูลของเบราว์เซอร์ ===== */
+const CC={};
+(()=>{try{const en=new Intl.DisplayNames(['en'],{type:'region'}),th=new Intl.DisplayNames(['th'],{type:'region'}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(const a of A)for(const b of A){const k=a+b;for(const d of[en,th]){let n;try{n=d.of(k)}catch(e){continue}if(n&&n!==k)n.split(/\s*[()]\s*/).forEach(x=>x&&(CC[x.toLowerCase()]=k))}}}catch(e){}
+  Object.assign(CC,{usa:'US',uk:'GB',england:'GB','อังกฤษ':'GB',korea:'KR','เกาหลี':'KR',czechia:'CZ','czech republic':'CZ',laos:'LA','ลาว':'LA',burma:'MM','เมียนมาร์':'MM',vietnam:'VN',russia:'RU',turkey:'TR','türkiye':'TR','ไทย':'TH',philippines:'PH',netherlands:'NL',uae:'AE'})})();
+const CV=new Set(Object.values(CC)),FC={};
+function ccode(t){t=String(t||'').toLowerCase().trim();if(!t)return '';if(t in FC)return FC[t];let r='';
+  if(/^[a-z]{2}$/.test(t)&&CV.has(t.toUpperCase()))r=t.toUpperCase();
+  else{const u=t.replace(/^(miss|mrs|ms|มิส)\s+/,'').trim();r=CC[u]||'';
+    if(!r){let best=0;for(const k in CC)if(k.length>=4&&k.length>best&&u.includes(k)){r=CC[k];best=k.length}}}
+  return FC[t]=r}
+function flag(c){const k=ccode(c.country);if(!k)return '';const emo=String.fromCodePoint(...[...k].map(x=>127397+x.charCodeAt())),l=k.toLowerCase();
+  return `<img class="fl" src="https://flagcdn.com/48x36/${l}.png" width="22" height="16" alt="${k}" title="${E(c.country)}" loading="lazy" onerror="this.outerHTML='${emo}'">`}
+
+/* ===== โหลดข้อมูลจริง ===== */
+async function pull(){
+  const res=await api('mg_state',{p_token:tk||null});
+  if(tk&&res.role!=='voter'){tk='';ls(VKEY,'');return pull()}
+  VS=res.role==='voter'?res.user:'';
+  const sig=JSON.stringify([res.role,res.user,res.data]),ch=sig!==SIG;SIG=sig;
+  if(ch){const d=res.data||{};S=Object.assign({cons:[],rounds:[],meth:[],voters:[],pays:[],imgs:{},cur:1},d);
+    S.fan=Object.assign({open:false,paid:true,price:10,votes:{},vr:{},showCount:true},d.fan||{})}
+  LOADED=true;return ch}
+async function loadImgs(keys){let ch=false;const need=keys.filter(k=>S.imgs&&S.imgs[k]!=null&&IMGV[k]!==S.imgs[k]);
+  for(let i=0;i<need.length;i+=6){const got=await api('mg_images',{p_keys:need.slice(i,i+6)});for(const k in got){IMG[k]=got[k].d;IMGV[k]=got[k].v;ch=true}}return ch}
+const imgKeys=()=>S.cons.map(c=>'p'+c.id);
+async function sync(){const ch=await pull();paint();checkIntent();if(ch||!Object.keys(IMG).length){try{if(await loadImgs(imgKeys()))paint()}catch(e){console.error(e)}}}
+async function poll(){if(document.hidden||V&&V.busy)return;try{await sync()}catch(e){console.error(e)}}
+
+/* ===== Helpers ===== */
+const cn=id=>S.cons.find(c=>c.id==id);
+const curR=()=>S.rounds.find(r=>r.id==S.cur)||S.rounds[0]||{name:'—'};
+const rid=()=>ST.rid==='all'?'all':(ST.rid??curR().id);
+const rname=r=>r==='all'?'ทุกรอบ':((S.rounds.find(x=>x.id==r)||{}).name||'');
+const votesOf=(c,r)=>r==='all'?Number(S.fan.votes[c.id])||0:Number((S.fan.vr[r]||{})[c.id])||0;
+const total=r=>S.cons.reduce((a,c)=>a+votesOf(c,r),0)+(r==='all'?0:Number((S.fan.vr[r]||{})._o)||0);
+const me=()=>S.voters.find(v=>v.e==VS);
+const av=()=>{const m=me();return m?(m.fr?0:1)+(+m.cr||0):0};
+const price=()=>Math.max(0,+S.fan.price||0);
+const ph=c=>IMG['p'+c.id]?`<img src="${IMG['p'+c.id]}" alt="${E(c.name)}">`:`<div class="nop">${USR}</div>`;
+function rows(){const r=rid(),t=total(r),show=S.fan.showCount!==false;
+  const L=S.cons.map(c=>{const v=votesOf(c,r);return{c,v,p:t?v/t*100:0}});
+  const al=x=>x.c.alive!==false?1:0,no=x=>parseFloat(x.c.no)||0;
+  L.sort((a,b)=>al(b)-al(a)||(show?b.v-a.v:0)||no(a)-no(b));L.forEach((x,i)=>x.k=i+1);return L}
+
+/* ===== วาดหน้า ===== */
+function acct(){const m=me(),h=$('#acct');
+  h.innerHTML=m?`<span class="chip">${USR} ${E(m.n)}</span><span class="chip g">${TK} สิทธิ์โหวต ${nf(av())}</span><button class="btn sm2" data-a="logout">${OUT} ออก</button>`
+   :`<button class="btn sm2" data-a="auth" data-t="login">เข้าสู่ระบบ</button><button class="btn sm2 gold" data-a="auth" data-t="reg">สมัครสมาชิก</button>`}
+function paint(){
+  if(!LOADED)return;acct();const app=$('#app'),m=location.hash.match(/^#c=(.+)$/);
+  if(m){app.innerHTML=detail(decodeURIComponent(m[1]));app.dataset.v='d';return}
+  if(app.dataset.v!=='l'){app.innerHTML=`<div id="hd"></div><div id="lb"></div>
+    <div class="tool"><input class="q" id="q" type="search" placeholder="ค้นหาชื่อ ประเทศ หรือเบอร์" value="${E(ST.q)}"><select id="so"><option value="rank">Ranking</option><option value="no">หมายเลข</option><option value="name">ชื่อ A–Z</option><option value="country">ประเทศ</option></select></div>
+    <div class="grid" id="grid"></div><div id="hist"></div>`;$('#so').value=ST.sort;app.dataset.v='l'}
+  $('#hd').innerHTML=head();$('#lb').innerHTML=podium();$('#grid').innerHTML=cards();$('#hist').innerHTML=history()}
+function head(){const r=rid(),open=S.fan.open;
+  return `<div class="row sp"><div><div class="chip" style="margin-bottom:8px">FAN VOTE</div><h1>โหวต<span> ผู้เข้าประกวด</span></h1></div>
+    <div class="row"><span class="chip ${open?'ok':'bad'}">${open?'เปิดโหวตอยู่':'ยังไม่เปิดโหวต'}</span>${S.fan.showCount!==false?`<span class="chip g">รวม ${nf(total(r))} โหวต</span>`:''}<span class="chip">โหวตในรอบ: ${E(curR().name)}</span></div></div>
+    <div class="tabs">${S.rounds.map(x=>`<button class="tab ${r==x.id?'on':''}" data-a="rd" data-id="${x.id}">${E(x.name)}</button>`).join('')}<button class="tab ${r==='all'?'on':''}" data-a="rd" data-id="all">รวมทุกรอบ</button></div>`}
+const medal=n=>`<svg class="med" viewBox="0 0 54 54"><circle cx="27" cy="27" r="20" fill="#0b1512" stroke="${n==1?'#e8c978':n==2?'#cfd6dc':'#c9894d'}" stroke-width="3"/><text x="27" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="${n==1?'#e8c978':n==2?'#cfd6dc':'#c9894d'}" font-family="Prompt,sans-serif">${n}</text></svg>`;
+function podium(){if(S.fan.showCount===false)return '';const t=rows().filter(x=>x.c.alive!==false).slice(0,3);if(t.length<3)return '';
+  const pc=(x,w)=>`<div class="pc1 ${w?'w':''}" data-a="open" data-id="${x.c.id}" style="cursor:pointer"><div class="im">${ph(x.c)}</div><div class="meta">${medal(x.k)}<div style="min-width:0"><small>No.${E(x.c.no)}</small><b>${E(x.c.name)}</b><span class="ct">${E(x.c.country)} ${flag(x.c)}</span></div></div><div class="pp">${x.p.toFixed(1)}%</div><small>${nf(x.v)} Votes</small></div>`;
+  return `<div class="lb"><h2>Leaderboard — <span>${E(rname(rid()))}</span></h2><div class="pod">${pc(t[1])}${pc(t[0],1)}${pc(t[2])}</div></div>`}
+function cards(){const show=S.fan.showCount!==false;let L=rows();const q=ST.q.trim().toLowerCase();
+  if(q)L=L.filter(x=>[x.c.name,x.c.country,x.c.no].some(v=>String(v||'').toLowerCase().includes(q)));
+  const s=ST.sort;if(s==='no'||!show&&s==='rank')L=[...L].sort((a,b)=>(parseFloat(a.c.no)||0)-(parseFloat(b.c.no)||0));
+  else if(s==='name')L=[...L].sort((a,b)=>String(a.c.name).localeCompare(b.c.name));
+  else if(s==='country')L=[...L].sort((a,b)=>String(a.c.country).localeCompare(b.c.country));
+  if(!S.cons.length)return '<div class="empty">ยังไม่มีผู้เข้าประกวดในระบบ</div>';if(!L.length)return '<div class="empty">ไม่พบผู้เข้าประกวดที่ค้นหา</div>';
+  return L.map(x=>{const c=x.c,out=c.alive===false,can=S.fan.open&&!out;
+    return `<article class="cd ${out?'out':''}" data-a="open" data-id="${c.id}"><div class="ph">${ph(c)}${show&&!out&&x.k<=10?`<span class="rk">#${x.k}</span>`:''}</div>
+    <div class="in"><small>No.${E(c.no)}</small><h4>${E(c.name)}</h4><div class="ct">${E(c.country)} ${flag(c)}</div>
+    <div class="ft"><div class="pc">${show?`<b>${x.p.toFixed(1)}%</b><span>${nf(x.v)} Votes</span>`:out?'<span class="chip bad">ตกรอบ</span>':''}</div>${out?'':`<button class="vb" data-a="vote" data-id="${c.id}" ${can?'':'disabled'}>VOTE</button>`}</div></div></article>`}).join('')}
+function history(){const m=me();if(!m)return '';const mp=S.pays.filter(p=>p.e===m.e).slice(-5).reverse();if(!mp.length)return '';
+  const st={pending:['รอตรวจสอบ',''],ok:['อนุมัติแล้ว','ok'],no:['ไม่อนุมัติ','bad']};
+  return `<div class="card" style="margin-top:22px"><h3 style="margin-bottom:8px">รายการชำระเงินของฉัน</h3>${mp.map(p=>`<div class="row sp" style="padding:6px 0;border-top:1px solid var(--line)"><span>${nf(p.votes)} โหวต · ${baht(p.amt)}</span><span class="chip ${(st[p.st]||[])[1]||''}">${(st[p.st]||[p.st])[0]}</span></div>`).join('')}</div>`}
+function detail(id){const c=cn(id);if(!c)return `<a class="back" href="#"><i>${DBLL}</i><span><small>Back</small><b>รายชื่อผู้เข้าประกวด</b></span></a><div class="card empty">ไม่พบผู้เข้าประกวดคนนี้</div>`;
+  const L=rows(),i=L.findIndex(x=>x.c.id==c.id),x=L[i],show=S.fan.showCount!==false,pv=L[i-1],nx=L[i+1],can=S.fan.open&&c.alive!==false,im=IMG['o'+c.id]||IMG['p'+c.id];
+  if(S.imgs['o'+c.id]!=null&&!IMG['o'+c.id])loadImgs(['o'+c.id]).then(ch=>ch&&location.hash==='#c='+c.id&&paint()).catch(()=>{});
+  const chips=[c.age&&E(c.age)+' ปี',c.h&&E(c.h)+' ซม.'].filter(Boolean);
+  return `<a class="back" href="#"><i>${DBLL}</i><span><small>Back to campaign</small><b>${E(rname(rid()).toUpperCase())}</b></span></a>
+  <div class="dt"><div class="dph">${im?`<img src="${im}" alt="${E(c.name)}">`:`<div class="nop">${USR}</div>`}</div>
+  <div class="dinfo"><div class="code">No.${E(c.no)}</div><h1>${E(c.name)}</h1><div class="ct" style="font-size:1.4rem;color:var(--tx);gap:10px">${E(c.country)} ${flag(c)}</div>
+  ${chips.length?`<div class="row">${chips.map(t=>`<span class="chip">${t}</span>`).join('')}</div>`:''}
+  ${show?`<div class="stats"><div><b>${nf(x.v)}</b><span>โหวต</span></div><div><b>${x.p.toFixed(1)}%</b><span>สัดส่วน</span></div><div><b>#${x.k}</b><span>อันดับ</span></div></div>`:''}
+  ${c.alive===false?'<span class="chip bad" style="align-self:flex-start">ตกรอบ</span>':`<div class="mu">Choose a campaign to vote</div><div class="camp"><b>${E(curR().name)}</b><button class="btn gold" data-a="vote" data-id="${c.id}" ${can?'':'disabled'}>${S.fan.open?'VOTE NOW':'ยังไม่เปิดโหวต'} ${DBL}</button></div>`}</div>
+  <div style="grid-column:1/-1;border-top:1px solid var(--line)"></div>
+  <div class="pn" style="grid-column:1/-1;margin:0">${pv?`<a href="#c=${pv.c.id}">${DBLL}<span><small>Previous contestant</small><b>${E(pv.c.name)}</b></span></a>`:'<span></span>'}${nx?`<a class="r" href="#c=${nx.c.id}"><span><small>Next contestant</small><b>${E(nx.c.name)}</b></span>${DBL}</a>`:''}</div></div>`}
+
+/* ===== Modal ===== */
+const mod=(h,cls='')=>{$('#m').innerHTML=`<div class="mb"><div class="md ${cls}">${h}</div></div>`};
+const closeM=()=>{$('#m').innerHTML='';V=null};
+const stp=k=>`<div class="stp">${['Choose votes','Payment','Confirmation'].map((t,i)=>`<div class="s ${i+1<k?'dn':i+1==k?'on':''}"><i>${i+1<k?CK:i+1}</i><span>${t}</span></div>`).join('<hr>')}<button class="x" data-a="close" aria-label="close">${X}</button></div>`;
+const methods=()=>S.meth.filter(x=>x.on&&(x.det||'').trim());
+const need=()=>Math.max(0,V.n-av());
+function openVote(id){const c=cn(id);if(!c)return;
+  if(!S.fan.open)return toast('ขณะนี้ยังไม่เปิดให้โหวต');if(c.alive===false)return toast('ผู้เข้าประกวดคนนี้ตกรอบแล้ว');
+  if(!me()){V={after:id};return authModal('login','กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนโหวต')}
+  const ms=methods();V={cid:id,step:1,n:1,cu:false,mid:ms[0]?ms[0].id:0,agree:false,ref:'',file:null,busy:false};render()}
+function render(){V.step==1?s1():s2()}
+function mhead(c){return `<div class="mh"><div class="im">${ph(c)}</div><div style="display:flex;flex-direction:column;justify-content:center;gap:4px"><div class="e">${E(curR().name.toUpperCase())}</div><small class="mu">No.${E(c.no)}</small><h2>${E(c.name)}</h2><div class="ct" style="font-size:1rem">${E(c.country)} ${flag(c)}</div>${S.fan.showCount!==false?`<span class="chip" style="align-self:flex-start;margin-top:10px">Total votes: ${nf(votesOf(c,curR().id))}</span>`:''}</div></div>`}
+function s1(){const c=cn(V.cid),p=price(),a=av();
+  mod(`${stp(1)}${mhead(c)}<div class="bv"><b>BIG VOTE</b><span class="mu">เลือกแพ็กเกจที่กำหนด หรือกรอกจำนวนเอง</span></div>
+  <div class="row sp"><h3 style="font-weight:500">How many votes?</h3><span class="chip g">1 vote = ${baht(p)}</span></div>
+  <div class="pks">${[1,5,10,30,100,300].map(n=>`<button class="pk" data-a="pick" data-n="${n}" ${!S.fan.paid&&n>a?'disabled':''}><b>${n}</b><span>${n==1?'Vote':'Votes'}</span><em>${baht(n*p)}</em></button>`).join('')}
+  <label class="cu"><small>Enter number · Custom</small><input id="cn" type="number" min="1" inputmode="numeric" placeholder="จำนวนโหวต" value="${V.cu?V.n:''}"></label></div>
+  <div class="nd" id="nd"></div><button class="btn gold go" id="cbtn" data-a="next"><span></span>${DBL}</button>`);sync1()}
+function sync1(){const p=price(),a=av(),nd=need(),bad=V.n<1||(!S.fan.paid&&nd>0);
+  document.querySelectorAll('.pk').forEach(b=>b.classList.toggle('on',!V.cu&&+b.dataset.n===V.n));$('.cu')?.classList.toggle('on',!!V.cu);
+  const b=$('#cbtn');if(b){b.disabled=bad;b.firstChild.textContent=nd?`Continue to payment · ${baht(nd*p)}`:'Continue · ใช้สิทธิ์ที่มีอยู่'}
+  $('#nd').innerHTML=`สิทธิ์โหวตที่มี <b>${nf(a)}</b> · โหวตครั้งนี้ <b>${nf(V.n)}</b>${nd?` · ต้องชำระเพิ่ม <b>${nf(nd)}</b> โหวต (${baht(nd*p)})`:' · ไม่ต้องชำระเงิน'}${!S.fan.paid&&V.n>a?'<br><span style="color:var(--bad)">ขณะนี้ไม่เปิดซื้อโหวตเพิ่ม</span>':''}`}
+function s2(){const c=cn(V.cid),p=price(),nd=need(),ms=methods(),sel=ms.find(x=>x.id==V.mid)||ms[0],a=av();
+  const left=nd?(ms.length?`<h3 style="font-weight:500;margin-bottom:10px">Choose how you want to pay</h3>${ms.map(x=>`<label class="mt"><input type="radio" name="mt" value="${x.id}" ${sel&&x.id==sel.id?'checked':''}> ${E(x.name)}</label>`).join('')}
+    <pre class="det" id="md">${E(sel?sel.det:'')}</pre>
+    <label class="lab">แนบสลิปการโอน (แนะนำ)</label><input type="file" id="sl" accept="image/*">
+    <label class="lab">เลขอ้างอิง / เวลาที่โอน (ไม่บังคับ)</label><input type="text" id="rf" value="${E(V.ref)}">`
+    :'<div class="card mu">ขณะนี้ยังไม่เปิดรับชำระเงิน</div>')
+    :`<div class="card"><h3 style="margin-bottom:6px">${CK} ใช้สิทธิ์โหวตที่มีอยู่</h3><p class="mu">คุณมีสิทธิ์โหวต ${nf(a)} โหวต ไม่ต้องชำระเงินเพิ่มสำหรับการโหวตครั้งนี้</p></div>`;
+  mod(`${stp(2)}<h2 style="text-align:center;color:var(--tl);font:700 1.7rem/1.2 Prompt;margin-bottom:4px">COMPLETE YOUR PAYMENT</h2><p class="mu" style="text-align:center;margin-bottom:16px">ตรวจสอบผู้เข้าประกวด รอบ และยอดรวมก่อนดำเนินการต่อ</p>
+  <div class="two"><div>${left}</div><div class="sum"><h3>Your vote summary <small>SECURE CHECKOUT</small></h3>
+  <div class="kv"><span>Voting round</span><b>${E(curR().name)}</b></div><div class="kv"><span>You are supporting</span><b>${E(c.name)}</b></div><div class="kv"><span>Number of votes</span><b>${nf(V.n)}</b></div>
+  <div class="kv"><span>ใช้สิทธิ์ที่มีอยู่</span><b>${nf(Math.min(a,V.n))}</b></div><div class="kv"><span>${baht(p)}/vote × ${nf(nd)}</span><b>THB</b></div>
+  <div class="tot"><span>Total</span><b>${baht(nd*p)}</b></div>
+  <label class="tc"><input type="checkbox" id="ag" ${V.agree?'checked':''}><span>ฉันได้อ่านและยอมรับเงื่อนไขการโหวต รวมถึงนโยบายการชำระเงิน — โหวตที่ยืนยันแล้วไม่สามารถยกเลิกหรือขอคืนเงินได้</span></label>
+  <button class="btn gold go" id="pay" data-a="pay" style="width:100%" ${V.agree&&(!nd||ms.length)?'':'disabled'}><span>${nd?`Pay securely · ${baht(nd*p)}`:'Confirm vote'}</span>${DBL}</button>
+  <p class="warn">All votes are final and non-refundable.</p></div></div>
+  <button class="btn" style="margin-top:14px" data-a="back">${DBLL} Back to choose votes</button>`)}
+function done3(kind,cid,n){const c=cn(cid)||{name:'',no:''};
+  const M={ok:['ok','โหวตสำเร็จ!',`ขอบคุณที่ส่งกำลังใจ ${nf(n)} โหวต ให้ No.${E(c.no)} ${E(c.name)}`,CK],
+   wait:['wait','ส่งข้อมูลการชำระเงินแล้ว',`รอผู้ดูแลระบบตรวจสอบยอด เมื่ออนุมัติ ระบบจะโหวตให้ No.${E(c.no)} ${E(c.name)} จำนวน ${nf(n)} โหวตให้อัตโนมัติ (ถ้าปิดหน้านี้ ระบบจะโหวตให้เมื่อคุณเปิดหน้านี้อีกครั้ง หรือเลือกโหวตเองได้ เพราะสิทธิ์จะถูกเพิ่มเข้าบัญชี)`,''],
+   no:['no','รายการชำระเงินไม่ได้รับการอนุมัติ','กรุณาตรวจสอบสลิปและลองใหม่ หรือติดต่อผู้จัด',X],err:['no','เกิดข้อผิดพลาด','สิทธิ์โหวตถูกเพิ่มในบัญชีแล้ว สามารถกดโหวตอีกครั้งได้',X]}[kind];
+  mod(`${stp(3)}<div class="res ${M[0]=='no'?'no':''}">${kind=='wait'?'<div class="spin"></div>':`<div class="big">${M[3]}</div>`}<h3>${M[1]}</h3><p class="mu">${M[2]}</p></div>
+  <div class="row" style="justify-content:center;margin-top:10px">${kind=='ok'?`<button class="btn" data-a="vote" data-id="${cid}">โหวตเพิ่ม</button>`:''}<button class="btn gold" data-a="close">ปิด</button></div>`,'nr');V=null}
+async function castVote(cid,n){await api('mg_vote',{p_token:tk,p_contestant:cid,p_n:n});await pull();paint()}
+async function doPay(){if(V.busy)return;const nd=need(),btn=$('#pay');V.busy=true;if(btn)btn.disabled=true;
+  try{if(nd>0){let slip=null;if(V.file)slip=await readImg(V.file,1200);
+      const pid=await api('mg_pay',{p_token:tk,p_votes:nd,p_method:V.mid||0,p_ref:V.ref.trim(),p_slip:slip});
+      ls(PKEY,JSON.stringify({pid,cid:V.cid,n:V.n,e:VS}));const cid=V.cid,n=V.n;await pull();paint();done3('wait',cid,n)}
+    else{const cid=V.cid,n=V.n;await castVote(cid,n);done3('ok',cid,n)}}
+  catch(e){toast(errText(e));V.busy=false;if(btn)btn.disabled=false;try{await pull();paint()}catch(_){}}}
+async function checkIntent(){let I=null;try{I=JSON.parse(ls(PKEY)||'null')}catch(e){}if(!I||I.e!==VS||RUN.i)return;
+  const p=S.pays.find(x=>x.id==I.pid);if(!p)return;
+  if(p.st==='ok'){RUN.i=1;ls(PKEY,'');try{const n=Math.min(I.n,av());if(n<1)throw new Error('no credit');await castVote(I.cid,n);done3('ok',I.cid,n)}catch(e){console.error(e);done3('err',I.cid,I.n)}RUN.i=0}
+  else if(p.st==='no'){ls(PKEY,'');done3('no',I.cid,I.n)}}
+function readImg(f,max){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('อ่านไฟล์ไม่ได้'));r.onload=()=>{const i=new Image();i.onerror=()=>rej(new Error('ไฟล์รูปไม่ถูกต้อง'));
+  i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};i.src=r.result};r.readAsDataURL(f)})}
+
+/* ===== สมัคร / เข้าสู่ระบบผู้โหวต (ใช้ฟังก์ชันเดียวกับ index.html) ===== */
+function authModal(tab,msg=''){const reg=tab==='reg';
+  mod(`<div class="row sp" style="margin-bottom:10px"><h3 style="font:700 1.5rem/1.2 Prompt">${reg?'สมัครสมาชิกโหวต':'เข้าสู่ระบบผู้โหวต'}</h3><button class="x" data-a="close">${X}</button></div>
+  ${msg?`<p class="mu sm">${E(msg)}</p>`:''}<div class="tabs2" style="margin-top:12px"><button class="tab ${reg?'':'on'}" data-a="auth" data-t="login">เข้าสู่ระบบ</button><button class="tab ${reg?'on':''}" data-a="auth" data-t="reg">สมัครสมาชิก</button></div>
+  ${reg?'<label class="lab">ชื่อที่แสดง</label><input type="text" id="an">':''}<label class="lab">อีเมล</label><input type="email" id="ae" autocomplete="email"><label class="lab">รหัสผ่าน${reg?' (อย่างน้อย 4 ตัวอักษร)':''}</label><input type="password" id="ap" autocomplete="${reg?'new-password':'current-password'}">
+  ${reg?'<p class="mu sm" style="margin-top:10px">สมาชิกใหม่ได้โหวตฟรี 1 โหวตต่อบัญชี</p>':''}<button class="btn gold go" data-a="doauth" data-t="${reg?'reg':'login'}" style="width:100%;margin-top:16px">${reg?'สมัครสมาชิก':'เข้าสู่ระบบ'}</button>`,'nr')}
+async function doAuth(t){if(RUN.a)return;const e=($('#ae').value||'').trim().toLowerCase(),p=$('#ap').value;let r;RUN.a=1;
+  try{if(t==='reg'){const n=($('#an').value||'').trim();if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<4)return toast('กรอกชื่อ อีเมลที่ถูกต้อง และรหัสผ่านอย่างน้อย 4 ตัว');r=await api('mg_register',{p_name:n,p_email:e,p_pass:p})}
+    else{r=await api('mg_login',{p_role:'voter',p_user:e,p_pass:p});if(!r.ok)return toast(r.error||'เข้าสู่ระบบไม่สำเร็จ')}
+    tk=r.token;ls(VKEY,tk);await pull();paint();const after=V&&V.after;closeM();toast(t==='reg'?'สมัครสมาชิกสำเร็จ':'เข้าสู่ระบบแล้ว');if(after)openVote(after);checkIntent()}
+  catch(x){toast(errText(x))}finally{RUN.a=0}}
+async function logout(){const t=tk;tk='';ls(VKEY,'');VS='';S.voters=[];S.pays=[];SIG='';paint();try{await api('mg_logout',{p_token:t})}catch(e){console.error(e)}try{await sync()}catch(e){}}
+
+/* ===== Events ===== */
+const A={
+  open(d){location.hash='#c='+d.id},rd(d){ST.rid=d.id==='all'?'all':+d.id;paint()},vote(d){openVote(d.id)},close:closeM,
+  auth(d){authModal(d.t)},doauth(d){doAuth(d.t)},logout,
+  pick(d){V.cu=false;V.n=+d.n;sync1()},next(){if(V.n>=1){V.step=2;render()}},back(){V.step=1;render()},pay:doPay};
+document.addEventListener('click',e=>{
+  if(e.target.classList&&e.target.classList.contains('mb'))return closeM();
+  const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]&&!b.disabled){e.preventDefault();A[b.dataset.a](b.dataset)}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){ST.q=t.value;$('#grid').innerHTML=cards()}
+  else if(t.id==='cn'&&V){V.cu=true;V.n=Math.min(MAXV,Math.floor(+t.value)||0);sync1()}
+  else if(t.id==='rf'&&V)V.ref=t.value});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='so'){ST.sort=t.value;$('#grid').innerHTML=cards()}
+  else if(t.id==='sl'&&V)V.file=t.files[0]||null;
+  else if(t.name==='mt'&&V){V.mid=+t.value;const x=S.meth.find(m=>m.id==V.mid);$('#md').textContent=x?x.det:''}
+  else if(t.id==='ag'&&V){V.agree=t.checked;const nd=need();$('#pay').disabled=!(V.agree&&(!nd||methods().length))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#m').innerHTML)closeM()});
+addEventListener('hashchange',()=>{paint();scrollTo(0,0)});
+
+/* ===== Boot ===== */
+const msg=t=>$('#app').innerHTML=`<div class="boot">${t}</div>`;
+if(!/^https?:\/\//.test(SURL)||!SKEY||/YOUR-/.test(SURL+SKEY))msg('ยังไม่ได้ตั้งค่าฐานข้อมูล — ตรวจสอบไฟล์ <code>config.js</code> (ต้องวางไว้โฟลเดอร์เดียวกับไฟล์นี้)');
+else if(SKEY.startsWith('sb_secret_'))msg('ห้ามใช้ Secret key ในหน้าเว็บ ใช้ Publishable key (sb_publishable_...) ใน config.js');
+else if(!window.supabase)msg('โหลดไลบรารี Supabase ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรช');
+else{sb=window.supabase.createClient(SURL,SKEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  sync().catch(e=>msg('โหลดข้อมูลไม่สำเร็จ: '+E(errText(e))));
+  try{sb.channel('mg-vote-sync').on('postgres_changes',{event:'UPDATE',schema:'public',table:'mg_sync'},()=>poll()).subscribe()}catch(e){}
+  setInterval(poll,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});addEventListener('online',poll)}
+</script>
+</body>
+</html>
